@@ -1,0 +1,315 @@
+% =====================================================================
+%  Corrigé détaillé — Barycentre dans le plan — 1re Bac SM
+%  Corps du document, à inclure dans n'importe quel modèle avec
+%      \input{corrige_corps}
+%  Paquets nécessaires : amsmath, amssymb.
+%  Commandes utilisées (définies ci-dessous si votre modèle ne les a pas) :
+%      \vect{AB}            vecteur AB
+%      \exo{n}{titre}{★}    titre d'exercice
+%      \methode{texte}      encadré « Méthode »
+% =====================================================================
+\providecommand{\vect}[1]{\overrightarrow{#1}}
+\providecommand{\exo}[3]{\subsection*{Exercice #1 \quad #2 \hfill #3}}
+\providecommand{\methode}[1]{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Méthode.} #1}}\par\medskip}
+\providecommand{\etoile}{$\star$}
+
+\section*{A. Construire et calculer}
+
+% ---------------------------------------------------------------------
+\exo{1}{}{\etoile}
+\methode{Pour placer le barycentre $G$ de $(A,\alpha)$ et $(B,\beta)$, on utilise $\vect{AG}=\dfrac{\beta}{\alpha+\beta}\vect{AB}$, ou on la redémontre avec la relation de Chasles.}
+
+\textbf{1) Le point $G$.} On a $2+(-3)=-1\neq 0$, donc $G$ existe et $2\vect{GA}-3\vect{GB}=\vec 0$. Avec $\vect{GB}=\vect{GA}+\vect{AB}$ :
+\[
+2\vect{GA}-3\vect{GA}-3\vect{AB}=\vec 0
+\iff -\vect{GA}=3\vect{AB}
+\iff \vect{AG}=3\vect{AB}.
+\]
+Donc $AG=3\times 6=18$ : $G$ est sur la demi-droite $[AB)$, au-delà de $B$, à $18$ de $A$.
+
+\textbf{Le point $H$.} On a $1+3=4\neq0$ et $\vect{HA}+3\vect{HB}=\vec0$. Avec $\vect{HB}=\vect{HA}+\vect{AB}$ :
+\[
+4\vect{HA}+3\vect{AB}=\vec 0 \iff \vect{AH}=\tfrac34\vect{AB}.
+\]
+Donc $AH=\tfrac34\times6=4{,}5$ : $H$ est sur le segment $[AB]$.
+
+% ---------------------------------------------------------------------
+\exo{2}{Écrire un point comme barycentre}{\etoile}
+\methode{On cherche $\alpha$ et $\beta$ tels que $\dfrac{\beta}{\alpha+\beta}$ soit égal au coefficient $k$ de la relation $\vect{AM}=k\vect{AB}$. On choisit la somme $\alpha+\beta$ de façon à obtenir des entiers.}
+
+\textbf{1)} On veut $\dfrac{\beta}{\alpha+\beta}=\dfrac23$. Avec $\alpha+\beta=3$, on obtient $\beta=2$ et $\alpha=1$ : $M$ est le barycentre de $\{(A,1);(B,2)\}$.
+
+\textbf{2)} On veut $\dfrac{\beta}{\alpha+\beta}=-2$. Avec $\alpha+\beta=1$, on obtient $\beta=-2$ et $\alpha=3$ : $N$ est le barycentre de $\{(A,3);(B,-2)\}$.\\
+Vérification : $3\vect{NA}-2\vect{NB}=3\vect{NA}-2\vect{NA}-2\vect{AB}=\vect{NA}-2\vect{AB}=2\vect{AB}-2\vect{AB}=\vec0$.
+
+\textbf{3)} $\vect{PA}=3\vect{PB}\iff \vect{PA}-3\vect{PB}=\vec 0$. Comme $1-3=-2\neq0$, $P$ est le barycentre de $\{(A,1);(B,-3)\}$.
+
+\textbf{4)} $\vect{AQ}=\tfrac12\vect{AM}=\tfrac13\vect{AB}$. On veut $\dfrac{\beta}{\alpha+\beta}=\dfrac13$, donc $Q$ est le barycentre de $\{(A,2);(B,1)\}$.
+
+% ---------------------------------------------------------------------
+\exo{3}{Barycentre de trois points}{\etoile}
+\textbf{1)} $1+2=3\neq0$ et $\vect{AE}=\tfrac23\vect{AB}$.
+
+\textbf{2)} La somme vaut $1+2-1=2\neq0$, donc $G$ existe. Par associativité, on remplace $(A,1),(B,2)$ par $(E,3)$ : $G$ est le barycentre de $\{(E,3);(C,-1)\}$. On en déduit
+\[
+\vect{EG}=\frac{-1}{3-1}\vect{EC}=-\tfrac12\vect{EC}.
+\]
+$G$ est donc sur $(EC)$, du côté opposé à $C$ par rapport à $E$, avec $EG=\tfrac12 EC$.
+
+\textbf{3)} Pour tout point $M$ : $\vect{MA}+2\vect{MB}-\vect{MC}=2\vect{MG}$. On prend $M=A$ :
+\[
+2\vect{AB}-\vect{AC}=2\vect{AG}\iff \vect{AG}=\vect{AB}-\tfrac12\vect{AC}.
+\]
+
+% ---------------------------------------------------------------------
+\exo{4}{Coordonnées}{\etoile}
+\textbf{1)} La somme vaut $2-1+1=2\neq0$.
+\[
+x_G=\frac{2(1)-1(-1)+1(3)}{2}=\frac{6}{2}=3,\qquad
+y_G=\frac{2(2)-1(0)+1(-2)}{2}=\frac{2}{2}=1.
+\]
+Donc $G(3;1)$.
+
+\textbf{2)} $1+1-2=0$ : la somme des coefficients est nulle, il n'existe pas de barycentre.
+
+\textbf{3)} Par la relation de Chasles :
+\[
+\vec u=(\vect{MA}-\vect{MC})+(\vect{MB}-\vect{MC})=\vect{CA}+\vect{CB},
+\]
+qui ne dépend pas de $M$. On a $\vect{CA}(-2;4)$ et $\vect{CB}(-4;2)$, donc $\vec u(-6;6)$.
+
+% ---------------------------------------------------------------------
+\exo{5}{Coordonnées avec paramètre}{\etoile\etoile}
+\textbf{1)} La somme vaut $1+m+2=m+3$. $G_m$ existe si et seulement si $m\neq-3$.
+
+\textbf{2)} Pour $m\neq-3$ :
+\[
+x_{G_m}=\frac{2-m}{m+3},\qquad y_{G_m}=\frac{1+3m-4}{m+3}=\frac{3m-3}{m+3}.
+\]
+$G_m$ est sur l'axe des ordonnées si et seulement si $x_{G_m}=0$, c'est-à-dire $m=2$. On a alors $y=\tfrac35$, donc $G_2\!\left(0;\tfrac35\right)$.
+
+\textbf{3)} $y_{G_m}=0 \iff m=1$. On a alors $x=\tfrac14$, donc $G_1\!\left(\tfrac14;0\right)$.
+
+\section*{B. Alignement et concours}
+
+% ---------------------------------------------------------------------
+\exo{6}{}{\etoile\etoile}
+\methode{Pour montrer qu'un barycentre appartient à une droite $(UV)$, on regroupe les points pondérés de façon à écrire ce barycentre comme barycentre de $U$ et de $V$.}
+
+On a $\vect{AJ}=\tfrac13\vect{AB}$ et $\vect{AK}=\tfrac13\vect{AC}$. La somme pour $G$ vaut $4\neq0$.
+
+\textbf{1)} $I$ est le milieu de $[BC]$, donc le barycentre de $\{(B,1);(C,1)\}$. Par associativité, $G$ est le barycentre de $\{(A,2);(I,2)\}$, c'est-à-dire le milieu de $[AI]$.
+
+\textbf{2)} On regroupe $(A,2),(B,1)$ en $(J,3)$ : $G$ est le barycentre de $\{(J,3);(C,1)\}$, donc $G\in(JC)$.\\
+On regroupe $(A,2),(C,1)$ en $(K,3)$ : $G$ est le barycentre de $\{(K,3);(B,1)\}$, donc $G\in(KB)$.
+
+\textbf{3)} Le point $G$ appartient aux trois droites $(AI)$, $(JC)$ et $(KB)$ : elles sont concourantes en $G$.
+
+% ---------------------------------------------------------------------
+\exo{7}{}{\etoile\etoile}
+\textbf{1)} $\vect{BI}=\tfrac35\vect{BC}$, $\vect{AJ}=\tfrac34\vect{AC}$, $\vect{AK}=\tfrac23\vect{AB}$.
+
+\textbf{2)} Soit $G$ le barycentre de $\{(A,1);(B,2);(C,3)\}$ (la somme vaut $6\neq0$).
+\begin{itemize}
+  \item On regroupe $(B,2),(C,3)$ en $(I,5)$ : $G$ est le barycentre de $\{(A,1);(I,5)\}$, donc $G\in(AI)$.
+  \item On regroupe $(A,1),(C,3)$ en $(J,4)$ : $G$ est le barycentre de $\{(J,4);(B,2)\}$, donc $G\in(BJ)$.
+  \item On regroupe $(A,1),(B,2)$ en $(K,3)$ : $G$ est le barycentre de $\{(K,3);(C,3)\}$, c'est-à-dire le milieu de $[KC]$, donc $G\in(CK)$.
+\end{itemize}
+Les trois droites sont concourantes en $G$.
+
+\textbf{3)} $G$ est le barycentre de $\{(A,1);(I,5)\}$, donc $\vect{AG}=\tfrac56\vect{AI}$.
+
+% ---------------------------------------------------------------------
+\exo{8}{Alignement}{\etoile\etoile}
+\textbf{1)} $\vect{AE}=\tfrac23\vect{AB}$. Pour $F$, la somme vaut $1$, donc $\vect{BF}=\tfrac{3}{1}\vect{BC}=3\vect{BC}$. Enfin, $\vect{AH}=\tfrac34\vect{AC}$.
+
+\textbf{2)} Par la réduction de Leibniz, pour tout point $M$ :
+\[
+3\vect{ME}=\vect{MA}+2\vect{MB},\qquad
+\vect{MF}=-2\vect{MB}+3\vect{MC},\qquad
+4\vect{MH}=\vect{MA}+3\vect{MC}.
+\]
+On additionne les deux premières égalités : $3\vect{ME}+\vect{MF}=\vect{MA}+3\vect{MC}=4\vect{MH}$.
+
+\textbf{3)} L'égalité $4\vect{MH}=3\vect{ME}+\vect{MF}$ est vraie pour tout $M$, et $3+1=4$. Donc $H$ est le barycentre de $\{(E,3);(F,1)\}$, et $H\in(EF)$ : les points $E$, $F$, $H$ sont alignés.
+
+% ---------------------------------------------------------------------
+\exo{9}{Parallélogramme}{\etoile\etoile}
+\textbf{1)} $ABCD$ est un parallélogramme, donc $\vect{DC}=\vect{AB}$. On calcule :
+\[
+\vect{DA}-\vect{DB}+\vect{DC}=(\vect{DA}+\vect{BD})+\vect{DC}=\vect{BA}+\vect{AB}=\vec0.
+\]
+Comme $1-1+1=1\neq0$, $D$ est le barycentre de $\{(A,1);(B,-1);(C,1)\}$.
+
+\textbf{2)} Pour tout point $M$ :
+\[
+\vect{MA}-\vect{MB}+\vect{MC}=\vect{MD}\quad\text{et}\quad \vect{MA}+\vect{MB}=2\vect{ME}.
+\]
+On additionne : $2\vect{MA}+\vect{MC}=\vect{MD}+2\vect{ME}$. Or $2\vect{MA}+\vect{MC}=3\vect{MF}$, donc $3\vect{MF}=\vect{MD}+2\vect{ME}$ : $F$ est le barycentre de $\{(D,1);(E,2)\}$.
+
+\textbf{3)} $F\in(AC)$ et $F\in(DE)$. Ces deux droites ne sont pas parallèles, puisqu'elles ont le point $F$ en commun et que $D\notin(AC)$. Donc $F$ est leur point d'intersection. Enfin, $\vect{AF}=\tfrac13\vect{AC}$ et $\vect{DF}=\tfrac23\vect{DE}$.
+
+% ---------------------------------------------------------------------
+\exo{10}{Centre du cercle inscrit}{\etoile\etoile\etoile}
+\textbf{1)} $A'\in[BC]$, donc les vecteurs $\vect{A'B}$ et $\vect{A'C}$ sont de sens contraires. De plus $b\,A'B=c\,A'C$, donc $b\vect{A'B}+c\vect{A'C}=\vec0$. Comme $b+c\neq0$, $A'$ est le barycentre de $\{(B,b);(C,c)\}$.
+
+\textbf{2)} Par associativité, $I$ est le barycentre de $\{(A,a);(A',b+c)\}$, donc $I\in(AA')$, la bissectrice issue de $A$.\\
+De même, la bissectrice issue de $B$ coupe $[AC]$ en $B'$ tel que $\dfrac{B'A}{B'C}=\dfrac{c}{a}$, donc $B'$ est le barycentre de $\{(A,a);(C,c)\}$ et $I\in(BB')$. On procède de même avec $C'$, barycentre de $\{(A,a);(B,b)\}$.
+
+\textbf{3)} $I$ est le point de concours des bissectrices : c'est le centre du cercle inscrit.\\
+Si $ABC$ est équilatéral, $a=b=c$ : $I$ est l'isobarycentre, c'est-à-dire le centre de gravité.
+
+\section*{C. Ensembles de points}
+
+\methode{On réduit chaque somme vectorielle : si la somme des coefficients est non nulle, on la remplace par $(\sum\alpha_i)\vect{MG}$ ; sinon, c'est un vecteur constant. On reconnaît ensuite un cercle, une médiatrice ou une droite.}
+
+% ---------------------------------------------------------------------
+\exo{11}{}{\etoile\etoile}
+\textbf{1)} $\vect{MA}-\vect{MB}=\vect{MA}+\vect{BM}=\vect{BA}$ et $\vect{MA}+\vect{MB}=2\vect{MI}$. La condition s'écrit $AB=2MI$, soit $MI=2$.\\
+L'ensemble est le cercle de centre $I$ et de rayon $2$ (le cercle de diamètre $[AB]$).
+
+\textbf{2)} Soit $G$ le barycentre de $\{(A,1);(B,3)\}$, avec $\vect{AG}=\tfrac34\vect{AB}$, donc $AG=3$. On a $\vect{MA}+3\vect{MB}=4\vect{MG}$, d'où $4MG=8$, soit $MG=2$.\\
+L'ensemble est le cercle de centre $G$ et de rayon $2$.
+
+\textbf{3)} Soit $K$ le barycentre de $\{(A,1);(B,-3)\}$ (la somme vaut $-2$) : $\vect{AK}=\tfrac{-3}{-2}\vect{AB}=\tfrac32\vect{AB}$, donc $AK=6$. On a $\vect{MA}-3\vect{MB}=-2\vect{MK}$.\\
+La condition devient $2MI=2MK$, soit $MI=MK$ : l'ensemble est la médiatrice de $[IK]$. Comme $AI=2$ et $AK=6$, le milieu de $[IK]$ est le point situé à $4$ de $A$, c'est-à-dire $B$. L'ensemble est donc la perpendiculaire à $(AB)$ passant par $B$.
+
+\textbf{4)} Soit $G'$ le barycentre de $\{(A,2);(B,1)\}$. On a $2\vect{MA}+\vect{MB}=3\vect{MG'}$.\\
+La condition équivaut à : $\vect{MG'}$ et $\vect{AB}$ sont colinéaires, donc $M$ est sur la droite passant par $G'$ et dirigée par $\vect{AB}$. Or $G'\in(AB)$, donc cette droite est $(AB)$ elle-même. L'ensemble est la droite $(AB)$.
+
+% ---------------------------------------------------------------------
+\exo{12}{}{\etoile\etoile\,/\,\etoile\etoile\etoile}
+\textbf{1)} Soit $E$ le barycentre de $\{(A,2);(B,1)\}$, avec $\vect{AE}=\tfrac13\vect{AB}$, donc $AE=2$.\\
+On a $\|2\vect{MA}+\vect{MB}\|=3ME$ et $\|\vect{MA}-\vect{MB}\|=\|\vect{BA}\|=6$. La condition donne $ME=2$.\\
+L'ensemble est le cercle de centre $E$ et de rayon $2$. Il passe par $A$, puisque $EA=2$.
+
+\textbf{2)} $\vect{MA}+\vect{MB}+\vect{MC}=3\vect{MG}$ et $\vect{MA}+\vect{MB}-2\vect{MC}=\vect{CA}+\vect{CB}=2\vect{CI}$.\\
+La condition donne $3MG=2CI$, soit $MG=\tfrac23CI$ : c'est le cercle de centre $G$ et de rayon $\tfrac23CI$.\\
+Comme $G$ est situé aux deux tiers de la médiane $[CI]$ en partant de $C$, on a $CG=\tfrac23CI$ : $C$ appartient bien au cercle.
+
+\textbf{3)} La somme des coefficients est nulle. On calcule :
+\[
+2\vect{MA}-\vect{MB}-\vect{MC}=(\vect{MA}-\vect{MB})+(\vect{MA}-\vect{MC})=\vect{BA}+\vect{CA}=2\vect{A'A},
+\]
+car $\vect{A'B}+\vect{A'C}=\vec0$. Ce vecteur ne dépend pas de $M$. La condition s'écrit $2AA'=BC$, soit $AA'=A'B=A'C$, ce qui revient à dire que $A$ est sur le cercle de diamètre $[BC]$.
+\begin{itemize}
+  \item Si $ABC$ est rectangle en $A$, la condition est vraie pour tout $M$ : l'ensemble est le plan tout entier.
+  \item Sinon, elle n'est vraie pour aucun $M$ : l'ensemble est vide.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\exo{13}{Différence de carrés}{\etoile\etoile\etoile}
+\textbf{1)} Comme $MA^2=\vect{MA}^{\,2}$ :
+\[
+MA^2-MB^2=(\vect{MA}-\vect{MB})\cdot(\vect{MA}+\vect{MB})=\vect{BA}\cdot 2\vect{MI}=2\,\vect{IM}\cdot\vect{AB}.
+\]
+
+\textbf{2)} La condition s'écrit $\vect{IM}\cdot\vect{AB}=4$. Soit $H$ le projeté orthogonal de $M$ sur $(AB)$ : $\vect{IM}\cdot\vect{AB}=\vect{IH}\cdot\vect{AB}$.\\
+Avec $AB=4$, on obtient $\vect{IH}\cdot\vect{AB}=4$ : $\vect{IH}$ est de même sens que $\vect{AB}$ et $IH=1$. $H$ est donc le point fixe de $[IB]$ tel que $IH=1$, c'est-à-dire le milieu de $[IB]$.\\
+L'ensemble est la droite perpendiculaire à $(AB)$ passant par $H$.\\
+Vérification : $HA=3$ et $HB=1$, donc $HA^2-HB^2=9-1=8$.
+
+% ---------------------------------------------------------------------
+\exo{14}{Leibniz scalaire, avec discussion}{\etoile\etoile\etoile}
+\textbf{1)} $\vect{AG}=\tfrac23\vect{AB}$, donc $GA=2$ et $GB=1$.
+
+\textbf{2)} On introduit $G$ dans chaque carré :
+\[
+MA^2=\big(\vect{MG}+\vect{GA}\big)^2=MG^2+2\vect{MG}\cdot\vect{GA}+GA^2,
+\]
+et de même pour $MB^2$. Donc
+\[
+MA^2+2MB^2=3MG^2+2\vect{MG}\cdot\underbrace{(\vect{GA}+2\vect{GB})}_{=\vec0}+GA^2+2GB^2=3MG^2+4+2.
+\]
+Ainsi $MA^2+2MB^2=3MG^2+6$.
+
+\textbf{3)} La condition équivaut à $MG^2=\dfrac{k-6}{3}$.
+\begin{itemize}
+  \item Si $k<6$ : l'ensemble est vide.
+  \item Si $k=6$ : l'ensemble est $\{G\}$.
+  \item Si $k>6$ : c'est le cercle de centre $G$ et de rayon $\sqrt{\dfrac{k-6}{3}}$.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\exo{15}{Triangle équilatéral}{\etoile\etoile\etoile}
+\textbf{1)} La hauteur d'un triangle équilatéral de côté $a$ vaut $\tfrac{a\sqrt3}{2}$. Le centre de gravité est aux deux tiers de cette médiane-hauteur, donc $GA=\tfrac23\cdot\tfrac{a\sqrt3}{2}=\tfrac{a}{\sqrt3}$. Le raisonnement est le même pour $GB$ et $GC$.\\
+Donc $GA^2+GB^2+GC^2=3\cdot\tfrac{a^2}{3}=a^2$.
+
+\textbf{2)} Comme à l'exercice 14, avec $\vect{GA}+\vect{GB}+\vect{GC}=\vec0$ :
+\[
+MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2=3MG^2+a^2.
+\]
+La condition donne $3MG^2=a^2$, soit $MG=\tfrac{a}{\sqrt3}=GA$.\\
+L'ensemble est le cercle de centre $G$ passant par $A$, $B$ et $C$ : c'est le cercle circonscrit au triangle.
+
+% ---------------------------------------------------------------------
+\exo{16}{Cercle d'Apollonius}{\etoile\etoile\etoile}
+\textbf{1)} Les distances sont positives, donc
+\[
+MA=2MB\iff MA^2=4MB^2\iff \vect{MA}^{\,2}-4\vect{MB}^{\,2}=0\iff(\vect{MA}-2\vect{MB})\cdot(\vect{MA}+2\vect{MB})=0.
+\]
+
+\textbf{2)} Pour $P$ : la somme vaut $-1$, donc $\vect{MA}-2\vect{MB}=-\vect{MP}$, avec $\vect{AP}=\tfrac{-2}{-1}\vect{AB}=2\vect{AB}$ ($AP=6$).\\
+Pour $Q$ : la somme vaut $3$, donc $\vect{MA}+2\vect{MB}=3\vect{MQ}$, avec $\vect{AQ}=\tfrac23\vect{AB}$ ($AQ=2$).
+
+\textbf{3)} La condition devient $-3\,\vect{MP}\cdot\vect{MQ}=0$, soit $\vect{MP}\cdot\vect{MQ}=0$ : $M$ décrit le cercle de diamètre $[PQ]$.\\
+$P$ et $Q$ sont sur $[AB)$ avec $AQ=2$ et $AP=6$, donc $PQ=4$. Le centre est le point $\Omega$ de $[AB)$ tel que $A\Omega=4$, et le rayon vaut $2$.\\
+Vérification : $PA=6=2\times3=2PB$ et $QA=2=2\times1=2QB$.
+
+\section*{D. Lieux géométriques}
+
+\methode{On exprime $\vect{AG}$ en fonction du paramètre, puis on cherche les valeurs prises par le coefficient quand le paramètre varie.}
+
+% ---------------------------------------------------------------------
+\exo{17}{}{\etoile\etoile}
+\textbf{1)} La somme vaut $1+k-k=1\neq0$, donc $G_k$ existe pour tout $k$. Pour tout $M$ : $\vect{MA}+k\vect{MB}-k\vect{MC}=\vect{MG_k}$. Avec $M=A$ :
+\[
+\vect{AG_k}=k(\vect{AB}-\vect{AC})=k(\vect{AB}+\vect{CA})=k\,\vect{CB}.
+\]
+
+\textbf{2)} $G_k$ est sur la droite $\Delta$ passant par $A$ et parallèle à $(BC)$. Réciproquement, tout point $M$ de $\Delta$ s'écrit $\vect{AM}=t\,\vect{CB}$, et on a alors $M=G_t$. Le lieu est la droite $\Delta$ tout entière.
+
+\textbf{3)} $ABCG_k$ est un parallélogramme si et seulement si $\vect{AG_k}=\vect{BC}=-\vect{CB}$, c'est-à-dire $k=-1$. On retrouve le résultat de l'exercice 9.
+
+% ---------------------------------------------------------------------
+\exo{18}{}{\etoile\etoile\etoile}
+\textbf{1)} La somme vaut $1+2m$. $G_m$ existe si et seulement si $m\neq-\tfrac12$.
+
+\textbf{2)} Pour tout $M$ : $\vect{MA}+m\vect{MB}+m\vect{MC}=(1+2m)\vect{MG_m}$. Avec $M=A$, et comme $\vect{AB}+\vect{AC}=2\vect{AI}$ :
+\[
+(1+2m)\vect{AG_m}=2m\vect{AI}\iff\vect{AG_m}=\frac{2m}{1+2m}\vect{AI}.
+\]
+Ce calcul évite de traiter à part le cas $m=0$.
+
+\textbf{3)} Soit $f(m)=\dfrac{2m}{1+2m}=1-\dfrac{1}{1+2m}$. Quand $m$ décrit $\mathbb R\setminus\{-\tfrac12\}$, $1+2m$ décrit $\mathbb R^*$, donc $\dfrac{1}{1+2m}$ décrit $\mathbb R^*$, et $f(m)$ décrit $\mathbb R\setminus\{1\}$.\\
+Le lieu est la droite $(AI)$ privée du point $I$.
+
+\textbf{4)} Les points de $(AI)$ strictement intérieurs au triangle sont ceux de $]AI[$, c'est-à-dire ceux pour lesquels $f(m)\in\,]0;1[$. Or
+\[
+0<1-\frac{1}{1+2m}<1\iff 0<\frac{1}{1+2m}<1\iff 1+2m>1\iff m>0.
+\]
+$G_m$ est strictement à l'intérieur du triangle si et seulement si $m>0$. C'est cohérent avec le cours : les trois coefficients sont alors strictement positifs.
+
+% ---------------------------------------------------------------------
+\exo{19}{}{\etoile\etoile\etoile}
+\textbf{1)} Pour $m^2+m+1$, le discriminant vaut $\Delta=1-4=-3<0$, et le coefficient de $m^2$ est positif. Donc $m^2+m+1>0$ pour tout $m$ : la somme $(m^2+1)+m$ n'est jamais nulle, et $G_m$ existe.
+
+\textbf{2)} $\vect{AG_m}=\dfrac{\beta}{\alpha+\beta}\vect{AB}=\dfrac{m}{m^2+m+1}\vect{AB}$.
+
+\textbf{3)} Le réel $t$ est une valeur prise si et seulement si l'équation $t(m^2+m+1)=m$, c'est-à-dire $t\,m^2+(t-1)m+t=0$, admet une solution réelle $m$.
+\begin{itemize}
+  \item Si $t=0$ : $m=0$ convient.
+  \item Si $t\neq0$ : il faut $\Delta=(t-1)^2-4t^2\geq0$. Or $\Delta=(t-1-2t)(t-1+2t)=-(t+1)(3t-1)$, donc $\Delta\ge0\iff(t+1)(3t-1)\le0\iff t\in\left[-1;\tfrac13\right]$.
+\end{itemize}
+L'ensemble des valeurs est $\left[-1;\tfrac13\right]$. Les bornes sont atteintes : $t(-1)=-1$ et $t(1)=\tfrac13$.
+
+\textbf{4)} Le lieu est l'ensemble des points $M$ tels que $\vect{AM}=t\vect{AB}$ avec $t\in[-1;\tfrac13]$. C'est le segment $[A'B']$, où $A'$ est le symétrique de $B$ par rapport à $A$ ($\vect{AA'}=-\vect{AB}$) et $\vect{AB'}=\tfrac13\vect{AB}$.
+
+\section*{E. Dans l'espace}
+
+% ---------------------------------------------------------------------
+\exo{20}{Tétraèdre}{\etoile\etoile\etoile}
+\textbf{1)} $G$ est le barycentre de $\{(A,1);(B,1);(C,1);(D,1)\}$. On regroupe $(A,1),(B,1)$ en $(I,2)$ et $(C,1),(D,1)$ en $(J,2)$ : $G$ est le barycentre de $\{(I,2);(J,2)\}$, donc le milieu de $[IJ]$.\\
+Le même raisonnement s'applique aux couples d'arêtes opposées $([AC],[BD])$ et $([AD],[BC])$. Les trois segments qui joignent les milieux des arêtes opposées sont donc concourants en $G$, qui est leur milieu commun.
+
+\textbf{2)} $A'$ est le barycentre de $\{(B,1);(C,1);(D,1)\}$. Par associativité, $G$ est le barycentre de $\{(A,1);(A',3)\}$. Donc $G\in(AA')$ et $\vect{AG}=\tfrac34\vect{AA'}$.

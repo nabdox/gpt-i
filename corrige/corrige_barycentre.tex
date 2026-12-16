@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{bleu}{HTML}{1F3A5F}
+\definecolor{or}{HTML}{C08A00}
+\definecolor{fond}{HTML}{F1F5FA}
+
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\etoile}{\textcolor{or}{$\bigstar$}}
+\newcommand{\exo}[3]{\subsection*{\textcolor{bleu}{Exercice #1}\ifx\relax#2\relax\else\ --- #2\fi\hfill #3}}
+\newcommand{\methode}[1]{\begin{tcolorbox}[colback=fond,colframe=bleu,boxrule=0pt,leftrule=3pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt]\textbf{Méthode.} #1\end{tcolorbox}}
+
+\titleformat{\section}{\Large\bfseries\color{bleu}}{}{0pt}{}[\vspace{-2pt}\textcolor{bleu!30}{\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 1\textsuperscript{re} Bac Sciences Mathématiques}
+\fancyhead[R]{\small Barycentre --- Corrigé détaillé}
+\fancyfoot[C]{\small \thepage}
+
+\begin{document}
+
+\begin{center}
+  {\small\scshape 1\textsuperscript{re} année Bac Sciences Mathématiques}\\[4pt]
+  {\LARGE\bfseries\color{bleu} Le barycentre dans le plan}\\[4pt]
+  {\large Corrigé détaillé de la série de 20 exercices}
+\end{center}
+\vspace{4pt}
+\textcolor{bleu}{\rule{\linewidth}{1.2pt}}
+
+\input{corrige_corps}
+
+\end{document}
