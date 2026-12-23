@@ -13,6 +13,10 @@
 \usepackage{array}
 \usepackage{multicol}
 \usepackage{tasks}
+\usepackage{tikz}
+\usepackage{tkz-tab}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 \settasks{label=\alph*),label-format=\bfseries\color{bleu},label-width=1.3em,item-indent=1.8em,column-sep=1em,after-item-skip=4pt}
 
 \definecolor{bleu}{HTML}{1F3A5F}
@@ -51,7 +55,7 @@
 \begin{center}
   {\small\scshape 2\textsuperscript{e} année Bac --- Sciences Physiques (PC)}\\[4pt]
   {\LARGE\bfseries\color{bleu} Étude de fonctions}\\[4pt]
-  {\large L'essentiel du cours, 11 exercices étoilés et 3 problèmes de synthèse}
+  {\large L'essentiel du cours, 12 exercices étoilés et 3 problèmes de synthèse}
 \end{center}
 \vspace{2pt}
 \textcolor{bleu}{\rule{\linewidth}{1.2pt}}
@@ -237,64 +241,114 @@ Soit $f(x)=\sin x\,(1+\cos x)$ sur $\R$.
 \end{enumerate}
 \end{exo}
 
+\begin{exo}{Exercice 12 --- Lecture graphique}{\etoile\etoile}
+\begin{minipage}{0.52\linewidth}
+La courbe $\Cf$ ci-contre est celle d'une fonction définie sur $\R\setminus\{1\}$ par
+\[f(x)=ax+b+\frac{c}{x-1}.\]
+Les droites $x=1$ et $(D):y=x+1$ sont asymptotes à $\Cf$, et $\Cf$ passe par $A(0;-1)$.
+\begin{enumerate}
+  \item Par lecture graphique, déterminer $a$ et $b$, puis calculer $c$.
+  \item Montrer que $f'(x)=\dfrac{(x-1)^2-2}{(x-1)^2}$ et dresser le tableau de variations de $f$.
+  \item Montrer que $\Omega(1;2)$ est un centre de symétrie de $\Cf$.
+  \item Discuter graphiquement, selon $m$, le nombre de solutions de l'équation $f(x)=m$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=7.2cm,axis lines=middle,xmin=-4,xmax=6,ymin=-6,ymax=9,
+  xtick={-3,...,5},ytick={-5,-3,...,9},tick label style={font=\tiny},
+  xlabel={$x$},ylabel={$y$},grid=major,grid style={gray!20}]
+  \addplot[bleu,thick,domain=-4:0.75,samples=120]{x+1+2/(x-1)};
+  \addplot[bleu,thick,domain=1.3:6,samples=120]{x+1+2/(x-1)};
+  \addplot[or,dashed,domain=-4:6]{x+1};
+  \draw[or,dashed] (axis cs:1,-6) -- (axis cs:1,9);
+  \fill (axis cs:0,-1) circle (1.5pt) node[left,font=\scriptsize]{$A$};
+  \node[bleu,font=\scriptsize] at (axis cs:4.3,7.6) {$\Cf$};
+  \node[or,font=\scriptsize] at (axis cs:-2.6,-0.6) {$(D)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{exo}
+
 % =====================================================================
 \section*{Partie 3 --- Problèmes de synthèse (type examen national)}
 
-Ces problèmes utilisent aussi les chapitres « logarithme », « exponentielle », « suites » et « intégrales ».
+Ces problèmes n'utilisent que le cours de ce chapitre : limites, continuité, fonction réciproque, racine $n$-ième, dérivabilité et étude de fonctions.
 
-\begin{pb}{Problème 1 --- Fonction logarithme}{\etoile\etoile\etoile}
-\textbf{Partie I.} Soit $g(x)=x^2-1+\ln x$ sur $]0;+\infty[$.
+\begin{pb}{Problème 1 --- Fonction irrationnelle et sa réciproque}{\etoile\etoile\etoile}
+Soit $f$ la fonction définie sur $\R$ par $f(x)=x+\sqrt{x^2+1}$.
+
+\textbf{Partie I --- Étude de $f$}
 \begin{enumerate}
-  \item Étudier les variations de $g$ (les limites ne sont pas demandées).
-  \item Calculer $g(1)$ et en déduire le signe de $g(x)$ sur $]0;+\infty[$.
+  \item Montrer que $f(x)>0$ pour tout $x\in\R$, puis que $f(x)\times f(-x)=1$.
+  \item \begin{enumerate}
+    \item Calculer $\displaystyle\lim_{x\to+\infty}f(x)$ et montrer que $\displaystyle\lim_{x\to-\infty}f(x)=0$. Interpréter.
+    \item Montrer que la droite $(\Delta):y=2x$ est asymptote à $\Cf$ en $+\infty$, et étudier la position de $\Cf$ par rapport à $(\Delta)$.
+  \end{enumerate}
+  \item Montrer que $f'(x)=\dfrac{f(x)}{\sqrt{x^2+1}}$ et dresser le tableau de variations de $f$.
+  \item Montrer que $f''(x)=\dfrac{1}{(x^2+1)\sqrt{x^2+1}}$. En déduire la concavité de $\Cf$.
+  \item Donner l'équation de la tangente $(T)$ à $\Cf$ au point d'abscisse $0$. Préciser la position de $\Cf$ par rapport à $(T)$.
+  \item Tracer $(\Delta)$, $(T)$ et $\Cf$.
 \end{enumerate}
-\textbf{Partie II.} Soit $f(x)=x-1-\dfrac{\ln x}{x}$ sur $]0;+\infty[$.
+
+\textbf{Partie II --- Fonction réciproque}
 \begin{enumerate}
-  \item Calculer $\lim\limits_{x\to0^+}f(x)$ et interpréter géométriquement.
-  \item Calculer $\lim\limits_{x\to+\infty}f(x)$. Montrer que la droite $(\Delta):y=x-1$ est asymptote à $\Cf$ en $+\infty$.
-  \item Étudier la position de $\Cf$ par rapport à $(\Delta)$.
-  \item Montrer que $f'(x)=\dfrac{g(x)}{x^2}$, puis dresser le tableau de variations de $f$.
-  \item En déduire que $f(x)\ge0$ pour tout $x>0$.
-  \item Montrer que $f''(x)=\dfrac{3-2\ln x}{x^3}$ et que $\Cf$ admet un point d'inflexion dont on donnera l'abscisse.
-  \item Tracer $(\Delta)$ et $\Cf$.
+  \item Montrer que $f$ réalise une bijection de $\R$ sur un intervalle $J$ à déterminer.
+  \item Montrer que, pour tout $x\in J$ : $f^{-1}(x)=\dfrac{x^2-1}{2x}$.
+  \item Calculer $(f^{-1})'(1)$ de deux façons.
+  \item Tracer $\mathcal{C}_{f^{-1}}$ dans le même repère que $\Cf$.
 \end{enumerate}
-\textbf{Partie III.} Calculer l'aire, en unités d'aire, du domaine limité par $\Cf$, $(\Delta)$ et les droites $x=1$ et $x=e$.
 \end{pb}
 
-\begin{pb}{Problème 2 --- Fonction exponentielle et réciproque}{\etoile\etoile\etoile}
-\textbf{Partie I.} Soit $g(x)=e^x-x-1$ sur $\R$. Étudier les variations de $g$ et montrer que $g(x)\ge0$ pour tout $x$.
+\begin{pb}{Problème 2 --- Fonction rationnelle et fonction auxiliaire}{\etoile\etoile\etoile}
+\textbf{Partie I --- Fonction auxiliaire.} Soit $g(x)=x^3+3x-4$ sur $\R$.
+\begin{enumerate}
+  \item Étudier les variations de $g$ sur $\R$.
+  \item Calculer $g(1)$, puis en déduire le signe de $g(x)$ selon les valeurs de $x$.
+\end{enumerate}
 
-\textbf{Partie II.} Soit $f(x)=x-1+(x+2)e^{-x}$ sur $\R$.
+\textbf{Partie II --- Étude de $f$.} Soit $f(x)=\dfrac{x^3+2}{x^2+1}$ sur $\R$.
 \begin{enumerate}
-  \item Calculer $\lim\limits_{x\to+\infty}f(x)$ et montrer que $(\Delta):y=x-1$ est asymptote à $\Cf$ en $+\infty$. Étudier la position de $\Cf$ par rapport à $(\Delta)$.
-  \item Calculer $\displaystyle\lim_{x\to-\infty}f(x)$ et $\displaystyle\lim_{x\to-\infty}\frac{f(x)}{x}$. Interpréter géométriquement.
-  \item Montrer que $f'(x)=e^{-x}g(x)$. Dresser le tableau de variations de $f$.
-  \item Montrer que $f''(x)=xe^{-x}$. En déduire que $A(0;1)$ est un point d'inflexion de $\Cf$ et donner la tangente en $A$.
-  \item Montrer que l'équation $f(x)=0$ admet une unique solution $\alpha$ et que $-1{,}5<\alpha<-1$.
+  \item \begin{enumerate}
+    \item Montrer que $f(x)=x-\dfrac{x-2}{x^2+1}$ pour tout $x\in\R$.
+    \item Calculer les limites de $f$ en $\pm\infty$. Montrer que $(\Delta):y=x$ est asymptote à $\Cf$ et étudier leur position relative.
+  \end{enumerate}
+  \item Montrer que $f'(x)=\dfrac{x\,g(x)}{(x^2+1)^2}$, puis dresser le tableau de variations de $f$.
+  \item \begin{enumerate}
+    \item Résoudre dans $\R$ l'équation $f(x)=0$. Exprimer la solution à l'aide d'une racine cubique.
+    \item Montrer que l'équation $f(x)=0$ n'a pas d'autre solution, en utilisant le tableau de variations.
+  \end{enumerate}
+  \item Donner l'équation de la tangente à $\Cf$ au point d'abscisse $2$.
   \item Tracer $(\Delta)$ et $\Cf$.
+  \item Discuter graphiquement, selon le réel $m$, le nombre de solutions de l'équation $f(x)=m$.
 \end{enumerate}
-\textbf{Partie III.}
-\begin{enumerate}
-  \item Montrer que $f$ admet une fonction réciproque $f^{-1}$ définie sur $\R$.
-  \item $f^{-1}$ est-elle dérivable en $1$ ? Interpréter géométriquement.
-  \item Tracer $\mathcal{C}_{f^{-1}}$ dans le même repère.
-\end{enumerate}
-\textbf{Partie IV.} À l'aide d'une intégration par parties, calculer $\displaystyle\int_0^1(x+2)e^{-x}\,dx$. En déduire l'aire du domaine limité par $\Cf$, $(\Delta)$ et les droites $x=0$ et $x=1$.
 \end{pb}
 
-\begin{pb}{Problème 3 --- Fonction et suite récurrente}{\etoile\etoile\etoile}
-\textbf{Partie I.} Soit $f(x)=x-\ln(1+x)$ sur $]-1;+\infty[$.
+\begin{pb}{Problème 3 --- Polynôme, réciproque et trigonométrie}{\etoile\etoile\etoile}
+Soit $f(x)=x^3-3x$ sur $\R$.
+
+\textbf{Partie I --- Étude de $f$}
 \begin{enumerate}
-  \item Calculer $\lim\limits_{x\to-1^+}f(x)$ et interpréter.
-  \item Montrer que $\lim\limits_{x\to+\infty}f(x)=+\infty$ et étudier la branche infinie de $\Cf$ en $+\infty$.
-  \item Montrer que $f'(x)=\dfrac{x}{1+x}$ et dresser le tableau de variations. En déduire que $\ln(1+x)\le x$ pour tout $x>-1$.
-  \item Étudier la concavité de $\Cf$ et donner la tangente en $O$. Tracer $\Cf$.
+  \item Montrer que $f$ est impaire. Calculer les limites en $\pm\infty$ et étudier les branches infinies.
+  \item Dresser le tableau de variations de $f$.
+  \item Montrer que $O$ est un point d'inflexion de $\Cf$ et donner la tangente en $O$.
+  \item Résoudre $f(x)=0$, puis tracer $\Cf$.
 \end{enumerate}
-\textbf{Partie II.} On définit la suite $(u_n)$ par $u_0=1$ et $u_{n+1}=f(u_n)$.
+
+\textbf{Partie II --- Restriction et réciproque.} Soit $h$ la restriction de $f$ à $I=[1;+\infty[$.
 \begin{enumerate}
-  \item Montrer que $0\le u_n\le1$ pour tout $n\in\mathbb N$.
-  \item Montrer que $(u_n)$ est décroissante.
-  \item En déduire que $(u_n)$ est convergente et calculer sa limite.
+  \item Montrer que $h$ est une bijection de $I$ sur un intervalle $J$ à déterminer.
+  \item Calculer $h(2)$, puis $(h^{-1})'(2)$.
+  \item $h^{-1}$ est-elle dérivable à droite en $-2$ ? Interpréter géométriquement.
+\end{enumerate}
+
+\textbf{Partie III --- Résolution de l'équation $x^3-3x=1$}
+\begin{enumerate}
+  \item À l'aide du tableau de variations, montrer que l'équation $(E):x^3-3x=1$ admet exactement trois solutions dans $\R$, et qu'elles sont toutes dans $]-2;2[$.
+  \item On admet que $\cos3\theta=4\cos^3\theta-3\cos\theta$. Montrer que $f(2\cos\theta)=2\cos3\theta$.
+  \item En posant $x=2\cos\theta$ avec $\theta\in[0;\pi]$, résoudre $(E)$. Donner des valeurs approchées des solutions.
+  \item Vérifier par le T.V.I. que la plus grande solution est comprise entre $1{,}5$ et $2$.
 \end{enumerate}
 \end{pb}
 
@@ -314,23 +368,89 @@ Ces problèmes utilisent aussi les chapitres « logarithme », « exponentielle 
 \item $\dfrac{f(x)}{x}=1-\dfrac{2}{\sqrt x}\to-\infty$ : demi-tangente verticale en $O$. $f'(x)=1-\frac{1}{\sqrt x}$ : décroissante sur $[0;1]$, croissante sur $[1;+\infty[$, minimum $f(1)=-1$. $\frac{f(x)}{x}\to1$ et $f(x)-x=-2\sqrt x\to-\infty$ : branche parabolique de direction $y=x$. $f(x)=0\iff x\in\{0;4\}$. $f''(x)=\frac{1}{2x\sqrt x}>0$ : convexe.
 \item $D_f=]-\infty;-2]\cup[0;+\infty[$. $f(-2-x)=f(x)$. Demi-tangentes verticales en $(0;0)$ et $(-2;0)$. Asymptotes : $y=x+1$ en $+\infty$, $y=-x-1$ en $-\infty$. $f$ décroissante sur $]-\infty;-2]$, croissante sur $[0;+\infty[$.
 \item $f'(x)=\cos x+\cos^2x-\sin^2x=2\cos^2x+\cos x-1$. Sur $[0;\pi]$ : croissante sur $[0;\tfrac\pi3]$, décroissante sur $[\tfrac\pi3;\pi]$, maximum $f(\tfrac\pi3)=\dfrac{3\sqrt3}{4}$, $f(0)=f(\pi)=0$.
+\item $a=1$, $b=1$ (asymptote $y=x+1$) ; $f(0)=1-c=-1$, donc $c=2$. $f'$ s'annule en $1\pm\sqrt2$ : maximum local $f(1-\sqrt2)=2-2\sqrt2$, minimum local $f(1+\sqrt2)=2+2\sqrt2$. $f(2-x)+f(x)=4$. Équation $f(x)=m$ : deux solutions si $m<2-2\sqrt2$ ou $m>2+2\sqrt2$ ; une si $m=2\pm2\sqrt2$ ; aucune si $2-2\sqrt2<m<2+2\sqrt2$.
 \end{enumerate}
 
-\medskip\textbf{Problème 1.} $g'(x)=2x+\frac1x>0$, $g(1)=0$ : $g<0$ sur $]0;1[$, $g>0$ sur $]1;+\infty[$.
-$\lim\limits_{0^+}f=+\infty$ : asymptote verticale $x=0$. $f(x)-(x-1)=-\frac{\ln x}{x}\to0$. $\Cf$ au-dessus de $(\Delta)$ sur $]0;1[$, au-dessous sur $]1;+\infty[$, intersection en $(1;0)$.
-$f$ décroissante sur $]0;1]$, croissante sur $[1;+\infty[$, minimum $f(1)=0$. Point d'inflexion d'abscisse $e^{3/2}$.
-Aire : $\displaystyle\int_1^e\frac{\ln x}{x}\,dx=\Big[\tfrac12(\ln x)^2\Big]_1^e=\tfrac12$ u.a.
+\subsection*{Problème 1}
+$f(x)>0$ car $\sqrt{x^2+1}>|x|\ge-x$. $f(x)f(-x)=(x^2+1)-x^2=1$.
+En $-\infty$ : $f(x)=\dfrac{1}{\sqrt{x^2+1}-x}\to0$, asymptote horizontale $y=0$. En $+\infty$ : $f\to+\infty$ et $f(x)-2x=\sqrt{x^2+1}-x=\dfrac{1}{\sqrt{x^2+1}+x}\to0^+$ : $\Cf$ au-dessus de $(\Delta)$.
+$f'>0$ ; $f''>0$ : $\Cf$ convexe, donc au-dessus de $(T):y=x+1$.
 
-\medskip\textbf{Problème 2.} $g$ décroissante sur $]-\infty;0]$, croissante sur $[0;+\infty[$, $g(0)=0$.
-$f(x)-(x-1)=(x+2)e^{-x}\to0$ en $+\infty$ ; $\Cf$ au-dessus de $(\Delta)$ pour $x>-2$, au-dessous pour $x<-2$.
-En $-\infty$ : $f\to-\infty$ et $\frac{f(x)}{x}\to+\infty$ : branche parabolique de direction l'axe des ordonnées.
-$f'\ge0$ et ne s'annule qu'en $0$ : $f$ strictement croissante sur $\R$. Tangente en $A$ : $y=1$ (horizontale), et $f''$ change de signe en $0$.
-$f(-1{,}5)\approx-0{,}26<0$ et $f(-1)=e-2>0$ ; $\alpha\approx-1{,}41$.
-$f$ continue et strictement croissante de $\R$ sur $\R$. $f'(0)=0$ avec $f(0)=1$ : $f^{-1}$ n'est pas dérivable en $1$, et $\mathcal{C}_{f^{-1}}$ a une tangente verticale au point $(1;0)$.
-$\displaystyle\int_0^1(x+2)e^{-x}dx=\Big[-(x+3)e^{-x}\Big]_0^1=3-\frac4e\approx1{,}53$ u.a.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.3,espcl=3.2]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.4}{$-\infty$,$0$,$+\infty$}
+\tkzTabLine{,+,t,+,}
+\tkzTabVar{-/$0$,R/,+/$+\infty$}
+\tkzTabIma{1}{3}{2}{$1$}
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.4cm,height=6.4cm,axis lines=middle,xmin=-3,xmax=4,ymin=-3,ymax=5,
+  xtick={-2,...,3},ytick={-2,...,4},tick label style={font=\tiny},grid=major,grid style={gray!20}]
+  \addplot[bleu,thick,domain=-3:2.5,samples=120]{x+sqrt(x^2+1)};
+  \addplot[or,dashed,domain=-1:2.5]{2*x};
+  \addplot[gray,domain=-3:3]{x+1};
+  \addplot[teal,thick,domain=0.2:4,samples=120]{(x^2-1)/(2*x)};
+  \addplot[gray,dotted,domain=-3:4]{x};
+  \node[bleu,font=\scriptsize] at (axis cs:1.2,4.3) {$\Cf$};
+  \node[teal,font=\scriptsize] at (axis cs:3.5,1.2) {$\mathcal{C}_{f^{-1}}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+$J=]0;+\infty[$. Si $y=x+\sqrt{x^2+1}$, alors $(y-x)^2=x^2+1$, d'où $x=\dfrac{y^2-1}{2y}$. $(f^{-1})'(1)=\dfrac{1}{f'(0)}=1$, et directement $\Big(\dfrac{x^2-1}{2x}\Big)'=\dfrac{x^2+1}{2x^2}$, qui vaut $1$ en $1$.
 
-\medskip\textbf{Problème 3.} $\lim\limits_{-1^+}f=+\infty$ : asymptote $x=-1$. $\frac{f(x)}{x}\to1$ et $f(x)-x=-\ln(1+x)\to-\infty$ : branche parabolique de direction $y=x$.
-$f$ décroissante sur $]-1;0]$, croissante sur $[0;+\infty[$, minimum $f(0)=0$, d'où $\ln(1+x)\le x$. $f''(x)=\frac{1}{(1+x)^2}>0$ : convexe ; tangente en $O$ : $y=0$.
-Suite : $f$ croissante sur $[0;1]$ et $f([0;1])=[0;1-\ln2]\subset[0;1]$ (récurrence). $u_{n+1}-u_n=-\ln(1+u_n)\le0$. Suite décroissante et minorée par $0$, donc convergente ; sa limite $\ell\in[0;1]$ vérifie $f(\ell)=\ell$, soit $\ln(1+\ell)=0$, donc $\ell=0$.
+\subsection*{Problème 2}
+$g'(x)=3x^2+3>0$ et $g(1)=0$ : $g<0$ sur $]-\infty;1[$, $g>0$ sur $]1;+\infty[$.
+$f(x)-x=\dfrac{2-x}{x^2+1}$ : $\Cf$ au-dessus de $(\Delta)$ pour $x<2$, au-dessous pour $x>2$, intersection en $(2;2)$.
+$f'(x)=\dfrac{x\,g(x)}{(x^2+1)^2}$, du signe de $x\,g(x)$.
+
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.3,espcl=2.4]{$x$/0.7,$x$/0.6,$g(x)$/0.6,$f'(x)$/0.7,$f(x)$/1.5}{$-\infty$,$0$,$1$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$2$,-/$\frac32$,+/$+\infty$}
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.4cm,height=6.4cm,axis lines=middle,xmin=-3,xmax=4,ymin=-3,ymax=4.5,
+  xtick={-2,...,3},ytick={-2,...,4},tick label style={font=\tiny},grid=major,grid style={gray!20}]
+  \addplot[bleu,thick,domain=-3:4,samples=160]{(x^3+2)/(x^2+1)};
+  \addplot[or,dashed,domain=-3:4]{x};
+  \fill (axis cs:-1.26,0) circle (1.5pt);
+  \node[bleu,font=\scriptsize] at (axis cs:3.3,3.9) {$\Cf$};
+  \node[or,font=\scriptsize] at (axis cs:-2.2,-1.5) {$(\Delta)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+$f(x)=0\iff x^3=-2\iff x=-\sqrt[3]2\approx-1{,}26$. Pas d'autre solution, car le minimum de $f$ sur $[0;+\infty[$ vaut $\frac32>0$.
+Tangente en $2$ : $f(2)=2$, $f'(2)=\frac{2\times10}{25}=\frac45$, d'où $y=\frac45x+\frac25$.
+Nombre de solutions de $f(x)=m$ : une si $m<\frac32$ ou $m>2$ ; deux si $m=\frac32$ ou $m=2$ ; trois si $\frac32<m<2$.
+
+\subsection*{Problème 3}
+$f$ est impaire ; $\lim\limits_{\pm\infty}f=\pm\infty$ et $\frac{f(x)}{x}=x^2-3\to+\infty$ : branches paraboliques de direction l'axe des ordonnées.
+$f'(x)=3(x-1)(x+1)$ : maximum local $f(-1)=2$, minimum local $f(1)=-2$. $f''(x)=6x$ change de signe en $0$ : inflexion en $O$, tangente $y=-3x$. $f(x)=0\iff x\in\{-\sqrt3;0;\sqrt3\}$.
+
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.3,espcl=2.4]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.4}{$-\infty$,$-1$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$2$,-/$-2$,+/$+\infty$}
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6cm,height=6cm,axis lines=middle,xmin=-2.6,xmax=2.6,ymin=-3.5,ymax=3.5,
+  xtick={-2,...,2},ytick={-3,...,3},tick label style={font=\tiny},grid=major,grid style={gray!20}]
+  \addplot[bleu,thick,domain=-2.3:2.3,samples=160]{x^3-3*x};
+  \addplot[gray,domain=-1.1:1.1]{-3*x};
+  \addplot[or,dashed,domain=-2.6:2.6]{1};
+  \node[or,font=\scriptsize] at (axis cs:2.2,1.35) {$y=1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+$h$ est continue et strictement croissante sur $[1;+\infty[$, donc $J=[-2;+\infty[$. $h(2)=2$, d'où $(h^{-1})'(2)=\dfrac{1}{f'(2)}=\dfrac19$. Comme $f'(1)=0$, $h^{-1}$ n'est pas dérivable à droite en $-2$ : demi-tangente verticale au point $(-2;1)$.
+$-2<1<2$ : une solution sur chacun des intervalles $]-2;-1[$, $]-1;1[$, $]1;2[$. $f(2\cos\theta)=8\cos^3\theta-6\cos\theta=2\cos3\theta$.
+$2\cos3\theta=1$ avec $3\theta\in[0;3\pi]$ : $3\theta\in\{\frac\pi3;\frac{5\pi}3;\frac{7\pi}3\}$. Solutions : $2\cos\frac\pi9\approx1{,}879$, $2\cos\frac{5\pi}9\approx-0{,}347$, $2\cos\frac{7\pi}9\approx-1{,}532$. Enfin $f(1{,}5)-1=-\frac{17}8<0$ et $f(2)-1=1>0$.
 
 \end{document}
