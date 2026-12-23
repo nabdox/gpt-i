@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+
+\definecolor{bleu}{HTML}{1F3A5F}
+\definecolor{or}{HTML}{C08A00}
+\definecolor{fond}{HTML}{F1F5FA}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\etoile}{\textcolor{or}{$\bigstar$}}
+\newcommand{\Cf}{\mathcal{C}_f}
+\newtcolorbox{exo}[2]{enhanced,colback=white,colframe=bleu!40,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\textbf{#1}\hfill #2},coltitle=bleu,colbacktitle=fond,fonttitle=\normalsize}
+\newtcolorbox{pb}[2]{enhanced,breakable,colback=white,colframe=bleu!40,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\textbf{#1}\hfill #2},coltitle=bleu,colbacktitle=fond,fonttitle=\normalsize}
+\newtcolorbox{retenir}[1]{enhanced,breakable,colback=fond,colframe=bleu,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},coltitle=bleu,colbacktitle=fond,fonttitle=\bfseries}
+
+\titleformat{\section}{\Large\bfseries\color{bleu}}{}{0pt}{}[\vspace{-2pt}\textcolor{bleu!30}{\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}{\large\bfseries\color{bleu}}{}{0pt}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=*}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 2\textsuperscript{e} Bac Sciences Physiques}
+\fancyhead[R]{\small Étude de fonctions --- Série d'exercices}
+\fancyfoot[C]{\small \thepage}
+
+\begin{document}
+
+\begin{center}
+  {\small\scshape 2\textsuperscript{e} année Bac --- Sciences Physiques (PC)}\\[4pt]
+  {\LARGE\bfseries\color{bleu} Étude de fonctions}\\[4pt]
+  {\large L'essentiel du cours, 11 exercices étoilés et 3 problèmes de synthèse}
+\end{center}
+\vspace{2pt}
+\textcolor{bleu}{\rule{\linewidth}{1.2pt}}
+
+\textbf{Niveaux :} \etoile\ application directe \quad \etoile\etoile\ niveau contrôle \quad \etoile\etoile\etoile\ niveau examen national.
+
+% =====================================================================
+\section*{Partie 1 --- À retenir du cours}
+
+\begin{retenir}{1. Continuité et théorème des valeurs intermédiaires}
+\begin{itemize}
+  \item $f$ est continue en $a$ si $\lim\limits_{x\to a}f(x)=f(a)$. Les polynômes, fonctions rationnelles, $\sqrt{\ }$, $\sin$, $\cos$ sont continues sur leur domaine. Sommes, produits, quotients et composées de fonctions continues sont continues.
+  \item \textbf{Image d'un intervalle :} l'image d'un intervalle par une fonction continue est un intervalle. Si $f$ est continue et strictement croissante sur $[a;b]$, alors $f([a;b])=[f(a);f(b)]$.
+  \item \textbf{T.V.I.} Si $f$ est continue sur $[a;b]$ et $f(a)\,f(b)<0$, l'équation $f(x)=0$ admet au moins une solution dans $]a;b[$. Si de plus $f$ est strictement monotone, la solution est unique.
+  \item \textbf{Dichotomie :} on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}{2. Fonction réciproque et racine $n$-ième}
+\begin{itemize}
+  \item Si $f$ est continue et strictement monotone sur un intervalle $I$, elle réalise une bijection de $I$ sur $J=f(I)$. Sa réciproque $f^{-1}$ est continue sur $J$, de même monotonie que $f$.
+  \item $y=f(x)\iff x=f^{-1}(y)$. Les courbes de $f$ et $f^{-1}$ sont symétriques par rapport à la droite $y=x$.
+  \item \textbf{Dérivée de la réciproque :} si $f$ est dérivable en $x_0$ et $f'(x_0)\neq0$, alors $f^{-1}$ est dérivable en $y_0=f(x_0)$ et $(f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}$. Si $f'(x_0)=0$, la courbe de $f^{-1}$ a une tangente verticale en $(y_0;x_0)$.
+  \item \textbf{Racine $n$-ième :} pour $x\ge0$, $\sqrt[n]{x}$ est l'unique réel $y\ge0$ tel que $y^n=x$. On a $\sqrt[n]{x}=x^{1/n}$, $\sqrt[n]{a}\sqrt[n]{b}=\sqrt[n]{ab}$, $\sqrt[n]{\sqrt[p]{a}}=\sqrt[np]{a}$.
+  \item Pour lever une forme $\infty-\infty$ avec une racine cubique : $a-b=\dfrac{a^3-b^3}{a^2+ab+b^2}$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}{3. Dérivabilité}
+\begin{itemize}
+  \item $f$ est dérivable en $a$ si $\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}=\ell\in\R$. La tangente a pour équation $y=f'(a)(x-a)+f(a)$.
+  \item Limites à droite et à gauche différentes (finies) : \textbf{point anguleux}, deux demi-tangentes.
+  \item Limite infinie : \textbf{demi-tangente verticale}.
+  \item $(\sqrt{u})'=\dfrac{u'}{2\sqrt u}$, \quad $(u^n)'=nu'u^{n-1}$, \quad $(\sin u)'=u'\cos u$, \quad $(\cos u)'=-u'\sin u$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}{4. Étude d'une fonction}
+\begin{itemize}
+  \item \textbf{Variations :} signe de $f'$. Si $f'$ s'annule en changeant de signe en $a$, $f(a)$ est un extremum local.
+  \item \textbf{Concavité :} si $f''\ge0$ sur $I$, $\Cf$ est convexe (au-dessus de ses tangentes) ; si $f''\le0$, concave. Si $f''$ s'annule en changeant de signe en $a$, le point $(a;f(a))$ est un \textbf{point d'inflexion}.
+  \item \textbf{Symétries :} la droite $x=a$ est un axe de symétrie si $f(2a-x)=f(x)$ ; le point $\Omega(a;b)$ est un centre de symétrie si $f(2a-x)+f(x)=2b$ (pour $x$ et $2a-x$ dans $D_f$).
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}{5. Branches infinies}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright}p{6cm}|>{\raggedright\arraybackslash}p{9.3cm}}
+\textbf{Situation} & \textbf{Conclusion} \\ \hline
+$\lim\limits_{x\to a}f(x)=\pm\infty$ & asymptote verticale $x=a$ \\
+$\lim\limits_{x\to\pm\infty}f(x)=b$ & asymptote horizontale $y=b$ \\
+$\lim\limits_{x\to\pm\infty}\big(f(x)-(ax+b)\big)=0$ & asymptote oblique $y=ax+b$ \\
+$\lim f(x)=\pm\infty$ et $\lim\dfrac{f(x)}{x}=\pm\infty$ & branche parabolique de direction l'axe des ordonnées \\
+$\lim f(x)=\pm\infty$ et $\lim\dfrac{f(x)}{x}=0$ & branche parabolique de direction l'axe des abscisses \\
+$\lim\dfrac{f(x)}{x}=a\neq0$ et $\lim\big(f(x)-ax\big)=b$ & asymptote oblique $y=ax+b$ \\
+$\lim\dfrac{f(x)}{x}=a\neq0$ et $\lim\big(f(x)-ax\big)=\pm\infty$ & branche parabolique de direction $y=ax$ \\
+\end{tabular}
+\end{retenir}
+
+% =====================================================================
+\section*{Partie 2 --- Exercices}
+
+\subsection*{A. Limites, continuité, réciproque}
+
+\begin{exo}{Exercice 1 --- Calculs de limites}{\etoile}
+Calculer :
+\begin{enumerate}
+  \item $\lim\limits_{x\to+\infty}\big(\sqrt{x^2+x}-x\big)$
+  \item $\lim\limits_{x\to1}\dfrac{\sqrt{x+3}-2}{x-1}$
+  \item $\lim\limits_{x\to0}\dfrac{\sin 3x}{x}$
+  \item $\lim\limits_{x\to+\infty}\dfrac{2x-\sqrt x}{x+1}$
+  \item $\lim\limits_{x\to+\infty}\big(\sqrt[3]{x^3+1}-x\big)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 2 --- Prolongement et continuité}{\etoile}
+\begin{enumerate}
+  \item Soit $f(x)=\dfrac{\sqrt{x+1}-1}{x}$ pour $x\in[-1;0[\,\cup\,]0;+\infty[$, et $f(0)=a$. Déterminer $a$ pour que $f$ soit continue en $0$.
+  \item Soit $g$ définie par $g(x)=x^2+mx$ si $x\le1$ et $g(x)=\dfrac{x+3}{x+1}$ si $x>1$. Déterminer $m$ pour que $g$ soit continue en $1$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 3 --- T.V.I. et dichotomie}{\etoile\etoile}
+Soit $h(x)=x^3+x-1$.
+\begin{enumerate}
+  \item Étudier les variations de $h$ sur $\R$.
+  \item Montrer que l'équation $h(x)=0$ admet une unique solution $\alpha$, et que $\alpha\in\,]0;1[$.
+  \item Par dichotomie, donner un encadrement de $\alpha$ d'amplitude $0{,}125$.
+  \item En déduire le signe de $h(x)$ sur $\R$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 4 --- Fonction réciproque}{\etoile\etoile}
+Soit $f(x)=\dfrac{x}{\sqrt{x^2+1}}$ sur $\R$.
+\begin{enumerate}
+  \item Montrer que $f'(x)=\dfrac{1}{(x^2+1)\sqrt{x^2+1}}$.
+  \item Calculer les limites de $f$ en $\pm\infty$. Montrer que $f$ est une bijection de $\R$ sur un intervalle $J$ à préciser.
+  \item Déterminer $f^{-1}(y)$ pour $y\in J$.
+  \item Calculer $(f^{-1})'\!\left(\tfrac{1}{\sqrt2}\right)$ de deux façons : avec la formule du cours, puis avec l'expression de $f^{-1}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 5 --- Racine $n$-ième}{\etoile\etoile}
+\begin{enumerate}
+  \item Simplifier $A=\sqrt[4]{32}\times\sqrt[4]{8}$ et $B=\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}$.
+  \item Comparer $\sqrt2$ et $\sqrt[3]{3}$.
+  \item Résoudre dans $\R$ : $\sqrt[3]{x-1}=2$, puis $\sqrt[3]{x^2+7}=2$.
+  \item Calculer $\lim\limits_{x\to+\infty}\big(\sqrt[3]{x^3+2x^2}-x\big)$.
+\end{enumerate}
+\end{exo}
+
+\subsection*{B. Dérivabilité}
+
+\begin{exo}{Exercice 6 --- Demi-tangente verticale}{\etoile\etoile}
+Soit $f(x)=x\sqrt{1-x}$ sur $]-\infty;1]$.
+\begin{enumerate}
+  \item Étudier la dérivabilité de $f$ à gauche en $1$. Interpréter géométriquement.
+  \item Montrer que, pour $x<1$ : $f'(x)=\dfrac{2-3x}{2\sqrt{1-x}}$.
+  \item Dresser le tableau de variations de $f$ (avec la limite en $-\infty$) et préciser son maximum.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 7 --- Point anguleux}{\etoile}
+Soit $f(x)=|x^2-1|$.
+\begin{enumerate}
+  \item Écrire $f(x)$ sans valeur absolue selon les valeurs de $x$.
+  \item Étudier la dérivabilité de $f$ à droite et à gauche en $1$. Interpréter géométriquement.
+  \item Montrer que $\Cf$ est symétrique par rapport à l'axe des ordonnées. Que se passe-t-il en $-1$ ?
+\end{enumerate}
+\end{exo}
+
+\subsection*{C. Études complètes}
+
+\begin{exo}{Exercice 8 --- Fonction rationnelle}{\etoile\etoile}
+Soit $f(x)=\dfrac{x^2-x+1}{x-1}$ sur $\R\setminus\{1\}$.
+\begin{enumerate}
+  \item Montrer que $f(x)=x+\dfrac{1}{x-1}$.
+  \item Calculer les limites aux bornes. En déduire les asymptotes de $\Cf$ et étudier la position de $\Cf$ par rapport à l'asymptote oblique.
+  \item Montrer que $f'(x)=\dfrac{x(x-2)}{(x-1)^2}$ et dresser le tableau de variations.
+  \item Montrer que $\Omega(1;1)$ est un centre de symétrie de $\Cf$.
+  \item Étudier la concavité de $\Cf$, puis tracer $\Cf$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 9 --- Fonction irrationnelle}{\etoile\etoile}
+Soit $f(x)=x-2\sqrt x$ sur $[0;+\infty[$.
+\begin{enumerate}
+  \item Étudier la dérivabilité de $f$ à droite en $0$. Interpréter.
+  \item Calculer $f'(x)$ pour $x>0$ et dresser le tableau de variations.
+  \item Étudier la branche infinie de $\Cf$ en $+\infty$.
+  \item Résoudre $f(x)=0$, étudier la concavité et tracer $\Cf$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 10 --- Deux asymptotes obliques}{\etoile\etoile\etoile}
+Soit $f(x)=\sqrt{x^2+2x}$.
+\begin{enumerate}
+  \item Déterminer $D_f$.
+  \item Montrer que la droite $x=-1$ est un axe de symétrie de $\Cf$.
+  \item Étudier la dérivabilité de $f$ à droite en $0$ et à gauche en $-2$. Interpréter.
+  \item Montrer que $\Cf$ admet une asymptote oblique en $+\infty$ et une autre en $-\infty$, et donner leurs équations.
+  \item Dresser le tableau de variations et tracer $\Cf$ avec ses asymptotes.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 11 --- Fonction trigonométrique}{\etoile\etoile\etoile}
+Soit $f(x)=\sin x\,(1+\cos x)$ sur $\R$.
+\begin{enumerate}
+  \item Montrer que $f$ est impaire et $2\pi$-périodique. Justifier qu'il suffit de l'étudier sur $[0;\pi]$.
+  \item Montrer que $f'(x)=(2\cos x-1)(\cos x+1)$.
+  \item Dresser le tableau de variations de $f$ sur $[0;\pi]$ et donner le maximum de $f$.
+  \item Tracer $\Cf$ sur $[-\pi;3\pi]$.
+\end{enumerate}
+\end{exo}
+
+% =====================================================================
+\section*{Partie 3 --- Problèmes de synthèse (type examen national)}
+
+Ces problèmes utilisent aussi les chapitres « logarithme », « exponentielle », « suites » et « intégrales ».
+
+\begin{pb}{Problème 1 --- Fonction logarithme}{\etoile\etoile\etoile}
+\textbf{Partie I.} Soit $g(x)=x^2-1+\ln x$ sur $]0;+\infty[$.
+\begin{enumerate}
+  \item Étudier les variations de $g$ (les limites ne sont pas demandées).
+  \item Calculer $g(1)$ et en déduire le signe de $g(x)$ sur $]0;+\infty[$.
+\end{enumerate}
+\textbf{Partie II.} Soit $f(x)=x-1-\dfrac{\ln x}{x}$ sur $]0;+\infty[$.
+\begin{enumerate}
+  \item Calculer $\lim\limits_{x\to0^+}f(x)$ et interpréter géométriquement.
+  \item Calculer $\lim\limits_{x\to+\infty}f(x)$. Montrer que la droite $(\Delta):y=x-1$ est asymptote à $\Cf$ en $+\infty$.
+  \item Étudier la position de $\Cf$ par rapport à $(\Delta)$.
+  \item Montrer que $f'(x)=\dfrac{g(x)}{x^2}$, puis dresser le tableau de variations de $f$.
+  \item En déduire que $f(x)\ge0$ pour tout $x>0$.
+  \item Montrer que $f''(x)=\dfrac{3-2\ln x}{x^3}$ et que $\Cf$ admet un point d'inflexion dont on donnera l'abscisse.
+  \item Tracer $(\Delta)$ et $\Cf$.
+\end{enumerate}
+\textbf{Partie III.} Calculer l'aire, en unités d'aire, du domaine limité par $\Cf$, $(\Delta)$ et les droites $x=1$ et $x=e$.
+\end{pb}
+
+\begin{pb}{Problème 2 --- Fonction exponentielle et réciproque}{\etoile\etoile\etoile}
+\textbf{Partie I.} Soit $g(x)=e^x-x-1$ sur $\R$. Étudier les variations de $g$ et montrer que $g(x)\ge0$ pour tout $x$.
+
+\textbf{Partie II.} Soit $f(x)=x-1+(x+2)e^{-x}$ sur $\R$.
+\begin{enumerate}
+  \item Calculer $\lim\limits_{x\to+\infty}f(x)$ et montrer que $(\Delta):y=x-1$ est asymptote à $\Cf$ en $+\infty$. Étudier la position de $\Cf$ par rapport à $(\Delta)$.
+  \item Calculer $\lim\limits_{x\to-\infty}f(x)$ et $\lim\limits_{x\to-\infty}\dfrac{f(x)}{x}$. Interpréter.
+  \item Montrer que $f'(x)=e^{-x}g(x)$. Dresser le tableau de variations de $f$.
+  \item Montrer que $f''(x)=xe^{-x}$. En déduire que $A(0;1)$ est un point d'inflexion de $\Cf$ et donner la tangente en $A$.
+  \item Montrer que l'équation $f(x)=0$ admet une unique solution $\alpha$ et que $-1{,}5<\alpha<-1$.
+  \item Tracer $(\Delta)$ et $\Cf$.
+\end{enumerate}
+\textbf{Partie III.}
+\begin{enumerate}
+  \item Montrer que $f$ admet une fonction réciproque $f^{-1}$ définie sur $\R$.
+  \item $f^{-1}$ est-elle dérivable en $1$ ? Interpréter géométriquement.
+  \item Tracer $\mathcal{C}_{f^{-1}}$ dans le même repère.
+\end{enumerate}
+\textbf{Partie IV.} À l'aide d'une intégration par parties, calculer $\displaystyle\int_0^1(x+2)e^{-x}\,dx$. En déduire l'aire du domaine limité par $\Cf$, $(\Delta)$ et les droites $x=0$ et $x=1$.
+\end{pb}
+
+\begin{pb}{Problème 3 --- Fonction et suite récurrente}{\etoile\etoile\etoile}
+\textbf{Partie I.} Soit $f(x)=x-\ln(1+x)$ sur $]-1;+\infty[$.
+\begin{enumerate}
+  \item Calculer $\lim\limits_{x\to-1^+}f(x)$ et interpréter.
+  \item Montrer que $\lim\limits_{x\to+\infty}f(x)=+\infty$ et étudier la branche infinie de $\Cf$ en $+\infty$.
+  \item Montrer que $f'(x)=\dfrac{x}{1+x}$ et dresser le tableau de variations. En déduire que $\ln(1+x)\le x$ pour tout $x>-1$.
+  \item Étudier la concavité de $\Cf$ et donner la tangente en $O$. Tracer $\Cf$.
+\end{enumerate}
+\textbf{Partie II.} On définit la suite $(u_n)$ par $u_0=1$ et $u_{n+1}=f(u_n)$.
+\begin{enumerate}
+  \item Montrer que $0\le u_n\le1$ pour tout $n\in\mathbb N$.
+  \item Montrer que $(u_n)$ est décroissante.
+  \item En déduire que $(u_n)$ est convergente et calculer sa limite.
+\end{enumerate}
+\end{pb}
+
+% =====================================================================
+\newpage
+\section*{Partie 4 --- Éléments de réponse}
+
+\begin{enumerate}[label=\textbf{Ex.~\arabic*}, leftmargin=1.4cm, itemsep=5pt]
+\item $\tfrac12$ (multiplier par la quantité conjuguée) ; $\tfrac14$ ; $3$ ; $2$ ; $0$ (avec $a-b=\frac{a^3-b^3}{a^2+ab+b^2}$).
+\item $a=\tfrac12$ (quantité conjuguée : $f(x)=\frac{1}{\sqrt{x+1}+1}$). $g(1)=1+m$ et $\lim\limits_{x\to1^+}g=2$, donc $m=1$.
+\item $h'(x)=3x^2+1>0$ : $h$ strictement croissante. $h(0)=-1<0$, $h(1)=1>0$. $h(0{,}5)<0$, $h(0{,}75)>0$, $h(0{,}625)<0$ : $0{,}625<\alpha<0{,}75$ ($\alpha\approx0{,}682$). $h<0$ sur $]-\infty;\alpha[$, $h>0$ sur $]\alpha;+\infty[$.
+\item $\lim\limits_{+\infty}f=1$, $\lim\limits_{-\infty}f=-1$, $f'>0$ : bijection de $\R$ sur $J=]-1;1[$. $f^{-1}(y)=\dfrac{y}{\sqrt{1-y^2}}$. $(f^{-1})'(\tfrac{1}{\sqrt2})=\dfrac{1}{f'(1)}=2\sqrt2$.
+\item $A=\sqrt[4]{256}=4$ ; $B=\sqrt[3]{27}=3$. À la puissance $6$ : $8<9$, donc $\sqrt2<\sqrt[3]3$. $x=9$ ; $x^2=1$, donc $x=1$ ou $x=-1$. Limite : $\tfrac23$.
+\item $\dfrac{f(x)-f(1)}{x-1}=-\dfrac{x}{\sqrt{1-x}}\to-\infty$ : demi-tangente verticale en $(1;0)$. $f$ croissante sur $]-\infty;\tfrac23]$, décroissante sur $[\tfrac23;1]$, $\lim\limits_{-\infty}f=-\infty$, maximum $f(\tfrac23)=\dfrac{2\sqrt3}{9}$.
+\item $f(x)=x^2-1$ si $|x|\ge1$, $f(x)=1-x^2$ si $|x|<1$. En $1$ : dérivée à gauche $-2$, à droite $2$ : point anguleux. Fonction paire : même situation en $-1$.
+\item Asymptotes $x=1$ et $y=x$ ; $f(x)-x=\frac{1}{x-1}$ : $\Cf$ au-dessous de $y=x$ sur $]-\infty;1[$, au-dessus sur $]1;+\infty[$. Maximum local $f(0)=-1$, minimum local $f(2)=3$. $f(2-x)+f(x)=2$. $f''(x)=\frac{2}{(x-1)^3}$ : concave sur $]-\infty;1[$, convexe sur $]1;+\infty[$.
+\item $\dfrac{f(x)}{x}=1-\dfrac{2}{\sqrt x}\to-\infty$ : demi-tangente verticale en $O$. $f'(x)=1-\frac{1}{\sqrt x}$ : décroissante sur $[0;1]$, croissante sur $[1;+\infty[$, minimum $f(1)=-1$. $\frac{f(x)}{x}\to1$ et $f(x)-x=-2\sqrt x\to-\infty$ : branche parabolique de direction $y=x$. $f(x)=0\iff x\in\{0;4\}$. $f''(x)=\frac{1}{2x\sqrt x}>0$ : convexe.
+\item $D_f=]-\infty;-2]\cup[0;+\infty[$. $f(-2-x)=f(x)$. Demi-tangentes verticales en $(0;0)$ et $(-2;0)$. Asymptotes : $y=x+1$ en $+\infty$, $y=-x-1$ en $-\infty$. $f$ décroissante sur $]-\infty;-2]$, croissante sur $[0;+\infty[$.
+\item $f'(x)=\cos x+\cos^2x-\sin^2x=2\cos^2x+\cos x-1$. Sur $[0;\pi]$ : croissante sur $[0;\tfrac\pi3]$, décroissante sur $[\tfrac\pi3;\pi]$, maximum $f(\tfrac\pi3)=\dfrac{3\sqrt3}{4}$, $f(0)=f(\pi)=0$.
+\end{enumerate}
+
+\medskip\textbf{Problème 1.} $g'(x)=2x+\frac1x>0$, $g(1)=0$ : $g<0$ sur $]0;1[$, $g>0$ sur $]1;+\infty[$.
+$\lim\limits_{0^+}f=+\infty$ : asymptote verticale $x=0$. $f(x)-(x-1)=-\frac{\ln x}{x}\to0$. $\Cf$ au-dessus de $(\Delta)$ sur $]0;1[$, au-dessous sur $]1;+\infty[$, intersection en $(1;0)$.
+$f$ décroissante sur $]0;1]$, croissante sur $[1;+\infty[$, minimum $f(1)=0$. Point d'inflexion d'abscisse $e^{3/2}$.
+Aire : $\displaystyle\int_1^e\frac{\ln x}{x}\,dx=\Big[\tfrac12(\ln x)^2\Big]_1^e=\tfrac12$ u.a.
+
+\medskip\textbf{Problème 2.} $g$ décroissante sur $]-\infty;0]$, croissante sur $[0;+\infty[$, $g(0)=0$.
+$f(x)-(x-1)=(x+2)e^{-x}\to0$ en $+\infty$ ; $\Cf$ au-dessus de $(\Delta)$ pour $x>-2$, au-dessous pour $x<-2$.
+En $-\infty$ : $f\to-\infty$ et $\frac{f(x)}{x}\to+\infty$ : branche parabolique de direction l'axe des ordonnées.
+$f'\ge0$ et ne s'annule qu'en $0$ : $f$ strictement croissante sur $\R$. Tangente en $A$ : $y=1$ (horizontale), et $f''$ change de signe en $0$.
+$f(-1{,}5)\approx-0{,}26<0$ et $f(-1)=e-2>0$ ; $\alpha\approx-1{,}41$.
+$f$ continue et strictement croissante de $\R$ sur $\R$. $f'(0)=0$ avec $f(0)=1$ : $f^{-1}$ n'est pas dérivable en $1$, et $\mathcal{C}_{f^{-1}}$ a une tangente verticale au point $(1;0)$.
+$\displaystyle\int_0^1(x+2)e^{-x}dx=\Big[-(x+3)e^{-x}\Big]_0^1=3-\frac4e\approx1{,}53$ u.a.
+
+\medskip\textbf{Problème 3.} $\lim\limits_{-1^+}f=+\infty$ : asymptote $x=-1$. $\frac{f(x)}{x}\to1$ et $f(x)-x=-\ln(1+x)\to-\infty$ : branche parabolique de direction $y=x$.
+$f$ décroissante sur $]-1;0]$, croissante sur $[0;+\infty[$, minimum $f(0)=0$, d'où $\ln(1+x)\le x$. $f''(x)=\frac{1}{(1+x)^2}>0$ : convexe ; tangente en $O$ : $y=0$.
+Suite : $f$ croissante sur $[0;1]$ et $f([0;1])=[0;1-\ln2]\subset[0;1]$ (récurrence). $u_{n+1}-u_n=-\ln(1+u_n)\le0$. Suite décroissante et minorée par $0$, donc convergente ; sa limite $\ell\in[0;1]$ vérifie $f(\ell)=\ell$, soit $\ln(1+\ell)=0$, donc $\ell=0$.
+
+\end{document}
