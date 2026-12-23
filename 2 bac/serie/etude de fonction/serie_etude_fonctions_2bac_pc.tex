@@ -11,6 +11,9 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{array}
+\usepackage{multicol}
+\usepackage{tasks}
+\settasks{label=\alph*),label-format=\bfseries\color{bleu},label-width=1.3em,item-indent=1.8em,column-sep=1em,after-item-skip=4pt}
 
 \definecolor{bleu}{HTML}{1F3A5F}
 \definecolor{or}{HTML}{C08A00}
@@ -32,9 +35,10 @@
 \titleformat{\subsection}{\large\bfseries\color{bleu}}{}{0pt}{}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
-\setlist{nosep,leftmargin=*}
-\setlist[enumerate,1]{label=\arabic*)}
-\setlist[enumerate,2]{label=\alph*)}
+\setlist{nosep}
+\setlist[itemize]{leftmargin=1.2em,label=\textcolor{bleu}{\small$\blacktriangleright$},itemsep=2pt}
+\setlist[enumerate,1]{label=\textbf{\color{bleu}\arabic*.},leftmargin=1.6em,itemsep=4pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=1.6em,itemsep=2pt}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -94,7 +98,7 @@
 \end{retenir}
 
 \begin{retenir}{5. Branches infinies}
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{2.1}
 \begin{tabular}{>{\raggedright}p{6cm}|>{\raggedright\arraybackslash}p{9.3cm}}
 \textbf{Situation} & \textbf{Conclusion} \\ \hline
 $\lim\limits_{x\to a}f(x)=\pm\infty$ & asymptote verticale $x=a$ \\
@@ -113,20 +117,22 @@ $\lim\dfrac{f(x)}{x}=a\neq0$ et $\lim\big(f(x)-ax\big)=\pm\infty$ & branche para
 \subsection*{A. Limites, continuité, réciproque}
 
 \begin{exo}{Exercice 1 --- Calculs de limites}{\etoile}
-Calculer :
-\begin{enumerate}
-  \item $\lim\limits_{x\to+\infty}\big(\sqrt{x^2+x}-x\big)$
-  \item $\lim\limits_{x\to1}\dfrac{\sqrt{x+3}-2}{x-1}$
-  \item $\lim\limits_{x\to0}\dfrac{\sin 3x}{x}$
-  \item $\lim\limits_{x\to+\infty}\dfrac{2x-\sqrt x}{x+1}$
-  \item $\lim\limits_{x\to+\infty}\big(\sqrt[3]{x^3+1}-x\big)$
-\end{enumerate}
+Calculer les limites suivantes.
+\begin{tasks}(3)
+  \task $\displaystyle\lim_{x\to+\infty}\big(\sqrt{x^2+x}-x\big)$
+  \task $\displaystyle\lim_{x\to1}\frac{\sqrt{x+3}-2}{x-1}$
+  \task $\displaystyle\lim_{x\to0}\frac{\sin 3x}{x}$
+  \task $\displaystyle\lim_{x\to+\infty}\frac{2x-\sqrt x}{x+1}$
+  \task $\displaystyle\lim_{x\to+\infty}\big(\sqrt[3]{x^3+1}-x\big)$
+\end{tasks}
 \end{exo}
 
 \begin{exo}{Exercice 2 --- Prolongement et continuité}{\etoile}
 \begin{enumerate}
   \item Soit $f(x)=\dfrac{\sqrt{x+1}-1}{x}$ pour $x\in[-1;0[\,\cup\,]0;+\infty[$, et $f(0)=a$. Déterminer $a$ pour que $f$ soit continue en $0$.
-  \item Soit $g$ définie par $g(x)=x^2+mx$ si $x\le1$ et $g(x)=\dfrac{x+3}{x+1}$ si $x>1$. Déterminer $m$ pour que $g$ soit continue en $1$.
+  \item Soit $m\in\R$ et $g$ la fonction définie par
+  $g(x)=\begin{cases} x^2+mx & \text{si } x\le1\\[2pt] \dfrac{x+3}{x+1} & \text{si } x>1\end{cases}$
+  \quad Déterminer $m$ pour que $g$ soit continue en $1$.
 \end{enumerate}
 \end{exo}
 
@@ -152,10 +158,18 @@ Soit $f(x)=\dfrac{x}{\sqrt{x^2+1}}$ sur $\R$.
 
 \begin{exo}{Exercice 5 --- Racine $n$-ième}{\etoile\etoile}
 \begin{enumerate}
-  \item Simplifier $A=\sqrt[4]{32}\times\sqrt[4]{8}$ et $B=\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}$.
+  \item Simplifier :
+  \begin{tasks}(2)
+    \task $A=\sqrt[4]{32}\times\sqrt[4]{8}$
+    \task $B=\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}$
+  \end{tasks}
   \item Comparer $\sqrt2$ et $\sqrt[3]{3}$.
-  \item Résoudre dans $\R$ : $\sqrt[3]{x-1}=2$, puis $\sqrt[3]{x^2+7}=2$.
-  \item Calculer $\lim\limits_{x\to+\infty}\big(\sqrt[3]{x^3+2x^2}-x\big)$.
+  \item Résoudre dans $\R$ :
+  \begin{tasks}(2)
+    \task $\sqrt[3]{x-1}=2$
+    \task $\sqrt[3]{x^2+7}=2$
+  \end{tasks}
+  \item Calculer $\displaystyle\lim_{x\to+\infty}\big(\sqrt[3]{x^3+2x^2}-x\big)$.
 \end{enumerate}
 \end{exo}
 
@@ -253,7 +267,7 @@ Ces problèmes utilisent aussi les chapitres « logarithme », « exponentielle 
 \textbf{Partie II.} Soit $f(x)=x-1+(x+2)e^{-x}$ sur $\R$.
 \begin{enumerate}
   \item Calculer $\lim\limits_{x\to+\infty}f(x)$ et montrer que $(\Delta):y=x-1$ est asymptote à $\Cf$ en $+\infty$. Étudier la position de $\Cf$ par rapport à $(\Delta)$.
-  \item Calculer $\lim\limits_{x\to-\infty}f(x)$ et $\lim\limits_{x\to-\infty}\dfrac{f(x)}{x}$. Interpréter.
+  \item Calculer $\displaystyle\lim_{x\to-\infty}f(x)$ et $\displaystyle\lim_{x\to-\infty}\frac{f(x)}{x}$. Interpréter géométriquement.
   \item Montrer que $f'(x)=e^{-x}g(x)$. Dresser le tableau de variations de $f$.
   \item Montrer que $f''(x)=xe^{-x}$. En déduire que $A(0;1)$ est un point d'inflexion de $\Cf$ et donner la tangente en $A$.
   \item Montrer que l'équation $f(x)=0$ admet une unique solution $\alpha$ et que $-1{,}5<\alpha<-1$.
@@ -288,7 +302,7 @@ Ces problèmes utilisent aussi les chapitres « logarithme », « exponentielle 
 \newpage
 \section*{Partie 4 --- Éléments de réponse}
 
-\begin{enumerate}[label=\textbf{Ex.~\arabic*}, leftmargin=1.4cm, itemsep=5pt]
+\begin{enumerate}[label=\textbf{\color{bleu}Ex.~\arabic*},leftmargin=1.5cm,labelsep=0.4em,itemsep=5pt]
 \item $\tfrac12$ (multiplier par la quantité conjuguée) ; $\tfrac14$ ; $3$ ; $2$ ; $0$ (avec $a-b=\frac{a^3-b^3}{a^2+ab+b^2}$).
 \item $a=\tfrac12$ (quantité conjuguée : $f(x)=\frac{1}{\sqrt{x+1}+1}$). $g(1)=1+m$ et $\lim\limits_{x\to1^+}g=2$, donc $m=1$.
 \item $h'(x)=3x^2+1>0$ : $h$ strictement croissante. $h(0)=-1<0$, $h(1)=1>0$. $h(0{,}5)<0$, $h(0{,}75)>0$, $h(0{,}625)<0$ : $0{,}625<\alpha<0{,}75$ ($\alpha\approx0{,}682$). $h<0$ sur $]-\infty;\alpha[$, $h>0$ sur $]\alpha;+\infty[$.
